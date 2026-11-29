@@ -63,7 +63,6 @@ modules.builtin
 #
 # Debian directory (make deb-pkg)
 #
-/debian/
 
 #
 # tar directory (make tar*-pkg)
@@ -130,3 +129,18 @@ kernel/configs/android-*.cfg
 #Ignoring Android.bp link file
 #
 Android.bp
+
+#
+# Droidian build artifacts
+#
+/out/
+/debian/control
+/debian/files
+/debian/debhelper-build-stamp
+/debian/.debhelper/
+/debian/path-override/
+/debian/linux-*/
+/debian/*.postinst*
+/debian/*.postrm*
+/debian/*.substvars
+/debian/*.log

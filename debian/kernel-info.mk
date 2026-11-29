@@ -1,0 +1,63 @@
+VARIANT = android
+KERNEL_BASE_VERSION = 4.14.328
+
+KERNEL_BOOTIMAGE_CMDLINE = console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x880000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.usbcontroller=a600000.dwc3 service_locator.enable=1 lpm_levels.sleep_disabled=1 loop.max_part=7 console=tty0 droidian.lvm.prefer selinux=0
+
+DEVICE_VENDOR = xiaomi
+DEVICE_MODEL = sweet
+DEVICE_FULL_NAME = Xiaomi Redmi Note 10 Pro
+
+KERNEL_CONFIG_USE_FRAGMENTS = 1
+KERNEL_CONFIG_USE_DIFFCONFIG = 0
+KERNEL_DEFCONFIG = vendor/sdmsteppe-perf_defconfig
+
+KERNEL_IMAGE_WITH_DTB = 1
+KERNEL_IMAGE_DTB = arch/arm64/boot/dts/qcom/xiaomi-sdmmagpie.dtb
+
+KERNEL_IMAGE_WITH_DTB_OVERLAY = 1
+KERNEL_IMAGE_DTB_OVERLAY = arch/arm64/boot/dts/qcom/sweet-sdmmagpie-overlay.dtbo
+KERNEL_IMAGE_WITH_DTB_OVERLAY_IN_KERNEL = 0
+
+KERNEL_BOOTIMAGE_PAGE_SIZE = 4096
+KERNEL_BOOTIMAGE_BASE_OFFSET = 0x00000000
+KERNEL_BOOTIMAGE_KERNEL_OFFSET = 0x00008000
+KERNEL_BOOTIMAGE_INITRAMFS_OFFSET = 0x01000000
+KERNEL_BOOTIMAGE_SECONDIMAGE_OFFSET = 0x00f00000
+KERNEL_BOOTIMAGE_TAGS_OFFSET = 0x00000100
+KERNEL_BOOTIMAGE_DTB_OFFSET = 0x01f00000
+KERNEL_BOOTIMAGE_VERSION = 2
+
+KERNEL_INITRAMFS_COMPRESSION = gz
+KERNEL_BOOTIMAGE_GENERATE_VENDOR_BOOT = 0
+
+DEVICE_VBMETA_REQUIRED = 1
+DEVICE_VBMETA_IS_SAMSUNG = 0
+KERNEL_BOOTIMAGE_PARTITION_SIZE = 134217728
+
+FLASH_ENABLED = 1
+FLASH_IS_AONLY = 1
+FLASH_IS_LEGACY_DEVICE = 0
+FLASH_IS_EXYNOS = 0
+FLASH_USE_TELNET = 0
+FLASH_INFO_MANUFACTURER = Xiaomi
+FLASH_INFO_MODEL = Redmi Note 10 Pro
+FLASH_INFO_CPU = Qualcomm Technologies, Inc SM7150
+FLASH_INFO_DEVICE_IDS = sweet sweetin
+
+BUILD_CROSS = 1
+BUILD_TRIPLET = aarch64-linux-android-
+BUILD_CLANG_TRIPLET = aarch64-linux-gnu-
+BUILD_CC = clang
+BUILD_LLVM = 1
+BUILD_SKIP_MODULES = 0
+
+CLANG_VERSION = 14.0-r450784d
+CLANG_CUSTOM = 0
+BUILD_PATH = /usr/lib/llvm-android-$(CLANG_VERSION)/bin
+
+DEB_TOOLCHAIN = linux-initramfs-halium-generic:arm64, binutils-aarch64-linux-gnu, gcc-4.9-aarch64-linux-android, g++-4.9-aarch64-linux-android, libgcc-4.9-dev-aarch64-linux-android-cross
+DEB_BUILD_ON = amd64
+DEB_BUILD_FOR = arm64
+
+KERNEL_ARCH = arm64
+KERNEL_BUILD_TARGET = Image.gz

@@ -1,0 +1,6 @@
+linux-android-xiaomi-sweet (0.0.0+git20240211183833.749a9b6.droidian) trixie; urgency=medium
+
+  * power: supply: bq2597x_charger: Remove unused functions
+
+ -- Alexander Winkowski <dereference23@outlook.com>  Sun, 11 Feb 2024 18:38:33 +0000
+
